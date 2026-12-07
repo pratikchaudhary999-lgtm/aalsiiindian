@@ -10,6 +10,10 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://aalsiiindian.com/">
   <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aalsiiindian.com/">
@@ -37,7 +41,8 @@
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I book Aalsiiindian for a comedy show?","acceptedAnswer":{"@type":"Answer","text":"You can book Aalsiiindian for stand-up comedy shows, corporate events, or private parties by filling out the contact form on aalsiiindian.com or emailing pratik@aalsiiindian.com."}},{"@type":"Question","name":"What events has Aalsiiindian hosted?","acceptedAnswer":{"@type":"Answer","text":"Aalsiiindian has hosted live concerts featuring Kinjal Dave, Falguni Pathak's Navratri celebrations, Aishwarya Majmudar's performances, and numerous corporate and community events across Toronto and Canada."}},{"@type":"Question","name":"Does Aalsiiindian do brand collaborations?","acceptedAnswer":{"@type":"Answer","text":"Yes! With 245K+ Instagram followers, Aalsiiindian partners with brands for sponsored content, campaign ambassadorships, and influencer marketing targeting South Asian and millennial audiences."}},{"@type":"Question","name":"Where is Aalsiiindian based?","acceptedAnswer":{"@type":"Answer","text":"Aalsiiindian (Pratik Chaudhary) is based in Toronto, Ontario, Canada and is available for events across the GTA and nationwide."}}]}
   </script>
 
-  <script>document.documentElement.className+=" js loading";</script>
+  <script>(function(d){var seen=false;try{seen=sessionStorage.getItem("aa-seen")==="1";sessionStorage.setItem("aa-seen","1")}catch(e){}d.className+=seen?" js seen":" js loading"})(document.documentElement);</script>
+  <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -59,6 +64,7 @@
     .has-cursor .cur,.has-cursor .curt{display:block}
 
     /* Preloader with meme */
+    html.seen .pre{display:none}
     .pre{position:fixed;inset:0;background:var(--black);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px}
     .pre-meme{width:200px;height:auto;border-radius:var(--rl);opacity:0;transform:scale(.8)}
     .pre-t{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,56px);font-weight:700;letter-spacing:-1px}
@@ -145,17 +151,24 @@
     .sd{font-size:clamp(16px,1.4vw,19px);color:var(--g4);max-width:560px;margin:20px auto 0;line-height:1.65}
 
     .gg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .gc{position:relative;border-radius:var(--rl);overflow:hidden;cursor:pointer;aspect-ratio:1/1}
+    .gc{position:relative;display:block;width:100%;padding:0;border:0;background:var(--g9);color:inherit;font:inherit;text-align:left;border-radius:var(--rl);overflow:hidden;cursor:zoom-in;aspect-ratio:1/1}
+    .gc:focus-visible,.fa-card:focus-visible,.sc2:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+    .gg-hint{display:none}
     .gc img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:0;transition:transform .8s cubic-bezier(.16,1,.3,1)}
     .gc:hover img{transform:scale(1.06)}
     .gco{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7) 100%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:24px}
     .gc:hover .gco{opacity:1}
     .gcl{font-size:14px;font-weight:600;letter-spacing:.5px}
     @media(hover:none){.gco{opacity:1}}
-    @media(max-width:640px){.gg{grid-template-columns:repeat(2,1fr);gap:8px}}
+    @media(max-width:640px){
+      .gg{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(24px,4vw,60px));padding:0 clamp(24px,4vw,60px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .gg::-webkit-scrollbar{display:none}
+      .gc{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:center}
+      .gg-hint{display:block;text-align:right;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--g5);margin:-36px 0 14px}
+    }
 
     .fa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-    .fa-card{position:relative;border-radius:var(--rl);overflow:hidden;background:var(--g9);border:1px solid rgba(255,255,255,.06);transition:all .5s cubic-bezier(.16,1,.3,1);cursor:pointer}
+    .fa-card{position:relative;border-radius:var(--rl);overflow:hidden;background:var(--g9);border:1px solid rgba(255,255,255,.06);transition:all .5s cubic-bezier(.16,1,.3,1);cursor:zoom-in}
     .fa-card:hover{transform:translateY(-6px);border-color:rgba(212,168,85,.3);box-shadow:0 30px 80px rgba(0,0,0,.4)}
     .fa-img{aspect-ratio:3/4;overflow:hidden}
     .fa-img img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:0;transition:transform .8s cubic-bezier(.16,1,.3,1)}
@@ -190,12 +203,12 @@
     @media(max-width:768px){.eg{grid-template-columns:1fr}}
 
     .sg{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-    .sc2{padding:clamp(36px,3.5vw,52px);border-radius:var(--rl);border:1px solid rgba(255,255,255,.06);background:transparent;transition:all .5s cubic-bezier(.16,1,.3,1)}
+    .sc2{display:block;padding:clamp(36px,3.5vw,52px);border-radius:var(--rl);border:1px solid rgba(255,255,255,.06);background:transparent;transition:all .5s cubic-bezier(.16,1,.3,1)}
     .sc2:hover{background:var(--g9);border-color:rgba(255,255,255,.1);transform:translateY(-4px)}
     .sn{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;color:var(--g5);margin-bottom:28px;letter-spacing:2px}
     .sc2 h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.5px;margin-bottom:14px}
     .sc2 p{font-size:15px;line-height:1.7;color:var(--g4)}
-    .sa{margin-top:28px;font-size:22px;color:var(--g5);transition:all .3s;display:block}
+    .sa{margin-top:28px;font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--g5);transition:all .3s;display:block}
     .sc2:hover .sa{color:var(--pw);transform:translateX(8px)}
     @media(max-width:768px){.sg{grid-template-columns:1fr}}
 
@@ -206,11 +219,50 @@
     .fr{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
     .fg{margin-bottom:20px}
     .fg label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--g5);margin-bottom:10px;display:block}
-    .fg input,.fg textarea,.fg select{width:100%;padding:14px 0;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.1);color:var(--pw);font-family:inherit;font-size:16px;transition:border-color .3s;outline:none;border-radius:0;-webkit-appearance:none}
+    .fg input,.fg textarea,.fg select{color-scheme:dark;width:100%;padding:14px 0;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.1);color:var(--pw);font-family:inherit;font-size:16px;transition:border-color .3s;outline:none;border-radius:0;-webkit-appearance:none}
     .fg input:focus,.fg textarea:focus,.fg select:focus{border-bottom-color:var(--ac)}
     .fg input::placeholder,.fg textarea::placeholder{color:var(--g7)}
     .fg textarea{resize:none}.fg select{cursor:pointer;color:var(--g4)}
     .fg select option{background:var(--g9);color:var(--w)}
+    .fg .opt{text-transform:none;letter-spacing:0;color:var(--g7);font-weight:500}
+    .fg input[type=date]{min-height:49px}
+    .fg input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.6);cursor:pointer}
+
+    /* FAQ */
+    .faq{padding-top:0}
+    .fq{max-width:860px;margin:0 auto;border-top:1px solid rgba(255,255,255,.08)}
+    .fq details{border-bottom:1px solid rgba(255,255,255,.08)}
+    .fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.3px}
+    .fq summary::-webkit-details-marker{display:none}
+    .fq summary::after{content:'+';font-size:28px;font-weight:400;color:var(--g5);transition:transform .35s cubic-bezier(.16,1,.3,1);flex-shrink:0}
+    .fq details[open] summary::after{transform:rotate(45deg);color:var(--pw)}
+    .fq summary:hover::after{color:var(--pw)}
+    .fqa{overflow:hidden}
+    .fqa p{padding:0 48px 28px 0;font-size:16px;line-height:1.7;color:var(--g4)}
+    .fqa a{color:var(--w);border-bottom:1px solid rgba(255,255,255,.3)}
+
+    /* Sticky mobile booking button */
+    .mbook{display:none}
+    @media(max-width:768px){
+      .mbook{display:block;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;padding:15px 34px;background:var(--pw);color:var(--black);border-radius:var(--rf);font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 12px 40px rgba(0,0,0,.6);transform:translate(-50%,140%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+      .mbook.on{transform:translate(-50%,0)}
+      footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    }
+
+    /* Lightbox */
+    .lb{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;touch-action:pan-y}
+    .lb[hidden]{display:none}
+    .lb.on{opacity:1}
+    .lb-f{margin:0;max-width:min(92vw,1100px);display:flex;flex-direction:column;align-items:center;gap:16px}
+    .lb-f img{max-width:100%;max-height:80vh;max-height:80svh;width:auto;height:auto;border-radius:var(--rs);object-fit:contain;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+    .lb-f img.sw{opacity:0;transform:scale(.97)}
+    .lb-f figcaption{font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--g3);text-align:center}
+    .lb-x,.lb-n{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:var(--pw);width:52px;height:52px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;transition:background .3s;display:flex;align-items:center;justify-content:center}
+    .lb-x:hover,.lb-n:hover{background:rgba(255,255,255,.18)}
+    .lb-x{top:20px;right:20px;font-size:30px}
+    .lb-n{top:50%;margin-top:-26px}
+    .lb-prev{left:20px}.lb-next{right:20px}
+    @media(max-width:640px){.lb-n{bottom:28px;top:auto;margin-top:0}.lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}.lb-f img{max-height:70vh;max-height:70svh}}
     .sb{width:100%;padding:20px;background:var(--pw);color:var(--black);font-family:inherit;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;border-radius:var(--rf);cursor:pointer;transition:all .4s cubic-bezier(.16,1,.3,1);margin-top:12px}
     .sb:hover{transform:scale(1.02);box-shadow:0 20px 60px rgba(255,255,255,.12)}
     .ce{margin-top:44px}.ce .cl{font-size:12px;color:var(--g5);margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
@@ -248,7 +300,7 @@
 
   <!-- Preloader with Meme 1: Ruko zara sabar karo -->
   <div class="pre" id="pre">
-    <img src="img/meme-loading.jpg" alt="Ruko zara, sabar karo — loading meme" class="pre-meme" id="pre-meme" width="400" height="622">
+    <img src="img/meme-loading.webp" alt="Ruko zara, sabar karo — loading meme" class="pre-meme" id="pre-meme" width="400" height="622">
     <div class="pre-t">AALSIIINDIAN</div>
     <div class="pre-sub">Ruko zara... sabar karo</div>
     <div class="pre-b"><div class="pre-f" id="pf"></div></div>
@@ -256,7 +308,7 @@
 
   <!-- Meme 2: Form success popup -->
   <div class="meme-popup" id="meme-popup" role="status" aria-live="polite">
-    <img src="img/meme-sent.jpg" alt="Abhi maza aayega na bhidu — message sent" width="400" height="400">
+    <img src="img/meme-sent.webp" alt="Abhi maza aayega na bhidu — message sent" width="400" height="400">
     <p>Message Sent!</p>
     <div style="font-size:14px;color:var(--g4)">Abhi maza aayega na bhidu</div>
   </div>
@@ -286,7 +338,7 @@
         </div>
       </div>
       <div class="hiw" id="hi">
-        <img src="img/hero.jpg" alt="Aalsiiindian — Pratik Chaudhary performing stand-up comedy on stage in Toronto" width="800" height="1273" fetchpriority="high">
+        <img src="img/hero.webp" alt="Aalsiiindian — Pratik Chaudhary performing stand-up comedy on stage in Toronto" width="800" height="1273" fetchpriority="high">
         <div class="hio"></div>
         <div class="hit">245K+ Followers</div>
       </div>
@@ -295,7 +347,7 @@
 
   <!-- Meme 3: "Picture abhi baaki hai" background section -->
   <div class="meme-bg" id="meme-bg">
-    <div class="meme-bg-img"><img src="img/meme-bg.jpg" alt="" loading="lazy" width="1400" height="1400"></div>
+    <div class="meme-bg-img"><img src="img/meme-bg.webp" alt="" loading="lazy" width="900" height="900"></div>
     <div class="meme-bg-overlay"></div>
     <div class="meme-bg-content">
       <p class="stl">Picture abhi baaki hai, mere dost!</p>
@@ -341,16 +393,23 @@
       <h2 class="stl">On Stage</h2>
       <p class="sd">High-energy stand-up comedy performances, live event hosting, and unforgettable moments from stages across Toronto, the GTA, and Canada.</p>
     </div>
-    <div class="gg">
-      <div class="gc" data-h><img src="img/gallery-1.jpg" alt="Aalsiiindian hosting Kinjal Dave Live concert in Toronto — hire comedian for event" loading="lazy" width="600" height="480"><div class="gco"><span class="gcl">Hosting · Kinjal Dave Live</span></div></div>
-      <div class="gc" data-h><img src="img/gallery-3.jpg" alt="Aalsiiindian stand-up comedy night — book comedian Toronto" loading="lazy" width="600" height="658"><div class="gco"><span class="gcl">Comedy Night</span></div></div>
-      <div class="gc" data-h><img src="img/gallery-8.jpg" alt="Aalsiiindian performing stand-up comedy — hire Indian comedian Toronto" loading="lazy" width="600" height="955"><div class="gco"><span class="gcl">Stand-up Night</span></div></div>
+    <p class="gg-hint" aria-hidden="true">Swipe &rarr;</p>
+    <div class="gg" id="gg">
+      <button type="button" class="gc" data-h data-lb="gallery"><img src="img/gallery-1.webp" alt="Aalsiiindian hosting Kinjal Dave Live concert in Toronto — hire comedian for event" loading="lazy" width="600" height="480"><span class="gco"><span class="gcl">Hosting · Kinjal Dave Live</span></span></button>
+      <button type="button" class="gc" data-h data-lb="gallery"><img src="img/gallery-2.webp" alt="Aalsiiindian performing on the Desi Comedy Tour — Indian stand-up comedian in Canada" loading="lazy" width="600" height="515"><span class="gco"><span class="gcl">Desi Comedy Tour</span></span></button>
+      <button type="button" class="gc" data-h data-lb="gallery"><img src="img/gallery-3.webp" alt="Aalsiiindian stand-up comedy night — book comedian Toronto" loading="lazy" width="600" height="658"><span class="gco"><span class="gcl">Comedy Night</span></span></button>
+      <button type="button" class="gc" data-h data-lb="gallery"><img src="img/gallery-4.webp" alt="Aalsiiindian on the main stage hosting Kinjal Dave Live — concert MC Toronto" loading="lazy" width="600" height="400"><span class="gco"><span class="gcl">Main Stage · Kinjal Dave Live</span></span></button>
+      <button type="button" class="gc" data-h data-lb="gallery"><img src="img/gallery-5.webp" alt="Aalsiiindian mid-set doing stand-up comedy — comedian for hire Toronto" loading="lazy" width="600" height="975"><span class="gco"><span class="gcl">Stand-up Set</span></span></button>
+      <button type="button" class="gc" data-h data-lb="gallery"><img src="img/gallery-8.webp" alt="Aalsiiindian performing stand-up comedy — hire Indian comedian Toronto" loading="lazy" width="600" height="955"><span class="gco"><span class="gcl">Stand-up Night</span></span></button>
+      <button type="button" class="gc" data-h data-lb="gallery"><img src="img/gallery-7.webp" alt="Aalsiiindian hosting a Garba and Navratri night — Navratri MC Toronto" loading="lazy" width="600" height="800"><span class="gco"><span class="gcl">Garba Night</span></span></button>
+      <button type="button" class="gc" data-h data-lb="gallery"><img src="img/gallery-6.webp" alt="Portrait of Pratik Chaudhary (Aalsiiindian) in a pink kurta" loading="lazy" width="600" height="900"><span class="gco"><span class="gcl">Portrait</span></span></button>
+      <button type="button" class="gc" data-h data-lb="gallery"><img src="img/gallery-9.webp" alt="Pratik Chaudhary (Aalsiiindian) standing in a pink kurta — portrait" loading="lazy" width="600" height="900"><span class="gco"><span class="gcl">Portrait</span></span></button>
     </div>
   </div></section>
 
   <!-- Banner -->
   <div class="fs"><div class="fic">
-    <img src="img/banner.jpg" alt="Aalsiiindian hosting sold-out concert — book event host Toronto Canada" loading="lazy" width="1200" height="800">
+    <img src="img/banner.webp" alt="Aalsiiindian hosting sold-out concert — book event host Toronto Canada" loading="lazy" width="1200" height="800">
     <div class="fo"><div class="ft">From hosting sold-out concerts to headlining comedy nights — bringing energy to every stage.</div></div>
   </div></div>
 
@@ -362,24 +421,24 @@
       <p class="sd">Trusted as the go-to event host and MC for some of India's biggest musical artists performing live in Canada.</p>
     </div>
     <div class="fa-grid">
-      <div class="fa-card" data-h>
-        <div class="fa-img"><img src="img/kinjal-dave.jpg" alt="Kinjal Dave performing live on stage in colorful Gujarati lehenga — concert hosted by Aalsiiindian in Toronto Canada" loading="lazy" width="700" height="875"></div>
+      <div class="fa-card" data-h data-lb="artists" tabindex="0" role="button">
+        <div class="fa-img"><img src="img/kinjal-dave.webp" alt="Kinjal Dave performing live on stage in colorful Gujarati lehenga — concert hosted by Aalsiiindian in Toronto Canada" loading="lazy" width="700" height="875"></div>
         <div class="fa-body">
           <span class="fa-tag">Concert Host</span>
           <h3 class="fa-name">Kinjal Dave</h3>
           <p class="fa-desc">Hosted the electrifying Kinjal Dave Live concert — Gujarat's Garba Queen performing for thousands of fans in Canada. Multiple sold-out shows with high-energy crowd engagement and seamless event flow.</p>
         </div>
       </div>
-      <div class="fa-card" data-h>
-        <div class="fa-img"><img src="img/falguni-pathak.jpg" alt="Falguni Pathak performing live with massive crowd at Navratri event — hosted by Aalsiiindian as MC" loading="lazy" width="700" height="393"></div>
+      <div class="fa-card" data-h data-lb="artists" tabindex="0" role="button">
+        <div class="fa-img"><img src="img/falguni-pathak.webp" alt="Falguni Pathak performing live with massive crowd at Navratri event — hosted by Aalsiiindian as MC" loading="lazy" width="700" height="393"></div>
         <div class="fa-body">
           <span class="fa-tag">Navratri MC</span>
           <h3 class="fa-name">Falguni Pathak</h3>
           <p class="fa-desc">MC for the legendary "Queen of Dandiya" Falguni Pathak's Navratri celebrations. Keeping the energy alive across nights of Garba and Dandiya with seamless hosting for thousands of attendees.</p>
         </div>
       </div>
-      <div class="fa-card" data-h>
-        <div class="fa-img"><img src="img/aishwarya-majmudar.jpg" alt="Aishwarya Majmudar performing live on stage — event hosted by Aalsiiindian" loading="lazy" width="640" height="800"></div>
+      <div class="fa-card" data-h data-lb="artists" tabindex="0" role="button">
+        <div class="fa-img"><img src="img/aishwarya-majmudar.webp" alt="Aishwarya Majmudar performing live on stage — event hosted by Aalsiiindian" loading="lazy" width="640" height="800"></div>
         <div class="fa-body">
           <span class="fa-tag">Event Host</span>
           <h3 class="fa-name">Aishwarya Majmudar</h3>
@@ -425,10 +484,24 @@
       <p class="sd">Looking to hire a comedian in Toronto? Need a professional MC for your next event? Here's how I can help.</p>
     </div>
     <div class="sg">
-      <div class="sc2" data-h><div class="sn">01</div><h3>Stand-Up Comedy</h3><p>Book Aalsiiindian for high-energy stand-up comedy shows in Toronto, the GTA, and across Canada. Relatable humor, sharp cultural observations, and clean comedy that connects with diverse audiences at comedy clubs, festivals, corporate events, Diwali parties, and private celebrations.</p><span class="sa">&rarr;</span></div>
-      <div class="sc2" data-h><div class="sn">02</div><h3>Event Hosting & MC</h3><p>Professional event host and master of ceremonies for concerts, corporate events, product launches, Navratri celebrations, Garba nights, Dandiya events, award shows, galas, weddings, and community celebrations. Hosted artists like Kinjal Dave, Falguni Pathak, and Aishwarya Majmudar.</p><span class="sa">&rarr;</span></div>
-      <div class="sc2" data-h><div class="sn">03</div><h3>Brand Collaborations</h3><p>Authentic influencer marketing and brand partnerships that resonate with 245K+ engaged Instagram followers. From sponsored content to campaign ambassadorships, delivering measurable results for brands targeting South Asian, Gujarati, and millennial audiences across Canada.</p><span class="sa">&rarr;</span></div>
-      <div class="sc2" data-h><div class="sn">04</div><h3>Content Creation</h3><p>Viral-worthy comedy content, skits, reels, and entertaining videos for Instagram, YouTube, and digital marketing campaigns. Creative storytelling in English, Hindi, and Gujarati that drives engagement and brand awareness.</p><span class="sa">&rarr;</span></div>
+      <a href="#contact" class="sc2" data-h data-inquiry="Comedy Show Booking" aria-label="Enquire about Stand-Up Comedy"><div class="sn">01</div><h3>Stand-Up Comedy</h3><p>Book Aalsiiindian for high-energy stand-up comedy shows in Toronto, the GTA, and across Canada. Relatable humor, sharp cultural observations, and clean comedy that connects with diverse audiences at comedy clubs, festivals, corporate events, Diwali parties, and private celebrations.</p><span class="sa">Enquire &rarr;</span></a>
+      <a href="#contact" class="sc2" data-h data-inquiry="Event Hosting / MC" aria-label="Enquire about Event Hosting & MC"><div class="sn">02</div><h3>Event Hosting & MC</h3><p>Professional event host and master of ceremonies for concerts, corporate events, product launches, Navratri celebrations, Garba nights, Dandiya events, award shows, galas, weddings, and community celebrations. Hosted artists like Kinjal Dave, Falguni Pathak, and Aishwarya Majmudar.</p><span class="sa">Enquire &rarr;</span></a>
+      <a href="#contact" class="sc2" data-h data-inquiry="Brand Partnership" aria-label="Enquire about Brand Collaborations"><div class="sn">03</div><h3>Brand Collaborations</h3><p>Authentic influencer marketing and brand partnerships that resonate with 245K+ engaged Instagram followers. From sponsored content to campaign ambassadorships, delivering measurable results for brands targeting South Asian, Gujarati, and millennial audiences across Canada.</p><span class="sa">Enquire &rarr;</span></a>
+      <a href="#contact" class="sc2" data-h data-inquiry="Content Creation" aria-label="Enquire about Content Creation"><div class="sn">04</div><h3>Content Creation</h3><p>Viral-worthy comedy content, skits, reels, and entertaining videos for Instagram, YouTube, and digital marketing campaigns. Creative storytelling in English, Hindi, and Gujarati that drives engagement and brand awareness.</p><span class="sa">Enquire &rarr;</span></a>
+    </div>
+  </div></section>
+
+  <!-- FAQ -->
+  <section class="sec faq" id="faq" aria-label="Frequently asked questions"><div class="si">
+    <div class="sh">
+      <span class="st">FAQ</span>
+      <h2 class="stl">Good Questions</h2>
+    </div>
+    <div class="fq">
+      <details><summary>How do I book Aalsiiindian for a comedy show?</summary><div class="fqa"><p>You can book Aalsiiindian for stand-up comedy shows, corporate events, or private parties by filling out the <a href="#contact">contact form</a> below or emailing <a href="mailto:pratik@aalsiiindian.com">pratik@aalsiiindian.com</a>.</p></div></details>
+      <details><summary>What events has Aalsiiindian hosted?</summary><div class="fqa"><p>Aalsiiindian has hosted live concerts featuring Kinjal Dave, Falguni Pathak's Navratri celebrations, Aishwarya Majmudar's performances, and numerous corporate and community events across Toronto and Canada.</p></div></details>
+      <details><summary>Does Aalsiiindian do brand collaborations?</summary><div class="fqa"><p>Yes! With 245K+ Instagram followers, Aalsiiindian partners with brands for sponsored content, campaign ambassadorships, and influencer marketing targeting South Asian and millennial audiences.</p></div></details>
+      <details><summary>Where is Aalsiiindian based?</summary><div class="fqa"><p>Aalsiiindian (Pratik Chaudhary) is based in Toronto, Ontario, Canada and is available for events across the GTA and nationwide.</p></div></details>
     </div>
   </div></section>
 
@@ -446,6 +519,7 @@
         <div class="fg"><label for="ni2">Name</label><input type="text" name="name" placeholder="Your name" required id="ni2" autocomplete="name"></div>
         <div class="fg"><label for="ei">Email</label><input type="email" name="email" placeholder="your@email.com" required id="ei" autocomplete="email"></div>
       </div>
+      <div class="fr">
       <div class="fg"><label for="iq">Inquiry</label><select name="inquiry" id="iq">
         <option value="Comedy Show Booking">Comedy Show Booking</option>
         <option value="Event Hosting / MC">Event Hosting / MC</option>
@@ -456,15 +530,36 @@
         <option value="Corporate Event">Corporate Event</option>
         <option value="Digital Marketing">Digital Marketing Consultation</option>
       </select></div>
+        <div class="fg"><label for="ed">Event date <span class="opt">(optional)</span></label><input type="date" name="event_date" id="ed"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label for="ec">City <span class="opt">(optional)</span></label><input type="text" name="city" id="ec" placeholder="e.g. Toronto" autocomplete="address-level2"></div>
+        <div class="fg"><label for="bg">Budget (CAD) <span class="opt">(optional)</span></label><select name="budget" id="bg">
+          <option value="Not specified">Prefer to discuss</option>
+          <option value="Under $1,000">Under $1,000</option>
+          <option value="$1,000 – $2,500">$1,000 – $2,500</option>
+          <option value="$2,500 – $5,000">$2,500 – $5,000</option>
+          <option value="$5,000+">$5,000+</option>
+        </select></div>
+      </div>
       <div class="fg"><label for="mi2">Message</label><textarea name="message" placeholder="Tell me about your event or project..." rows="4" required id="mi2"></textarea></div>
       <button type="submit" class="sb" id="sb" data-h>Send Message</button>
     </form>
     <div class="ce"><div class="cl">Or email directly</div><a href="mailto:pratik@aalsiiindian.com" data-h>pratik@aalsiiindian.com</a></div>
   </div></section>
 
+  <a href="#contact" class="mbook" id="mbook" data-h>Book Now</a>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button type="button" class="lb-x" id="lb-x" aria-label="Close">&times;</button>
+    <button type="button" class="lb-n lb-prev" id="lb-prev" aria-label="Previous photo">&larr;</button>
+    <figure class="lb-f"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button type="button" class="lb-n lb-next" id="lb-next" aria-label="Next photo">&rarr;</button>
+  </div>
+
   <!-- Meme 4: "Goodbye Gaya" at the very end -->
   <div class="footer-meme" id="footer-meme">
-    <img src="img/meme-bye.jpg" alt="Khatam, Tata, Bye Bye, Goodbye Gaya — end of page meme" loading="lazy" width="500" height="666">
+    <img src="img/meme-bye.webp" alt="Khatam, Tata, Bye Bye, Goodbye Gaya — end of page meme" loading="lazy" width="500" height="666">
     <p>Khatam. Tata. Bye Bye. Goodbye Gaya!</p>
   </div>
 
@@ -498,7 +593,13 @@
     });
 
     // Nav background on scroll
-    function onScroll(){ nav.classList.toggle('sc', window.scrollY > 80); }
+    var mbook = document.getElementById('mbook'), contact = document.getElementById('contact'), hero = document.getElementById('hero');
+    function onScroll(){
+      nav.classList.toggle('sc', window.scrollY > 80);
+      var cr = contact.getBoundingClientRect();
+      var show = window.scrollY > hero.offsetHeight * .7 && cr.top > window.innerHeight * .85 && !nav.classList.contains('open');
+      mbook.classList.toggle('on', show);
+    }
     window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
     // Mobile nav
@@ -509,6 +610,7 @@
       nt.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       html.style.overflow = open ? 'hidden' : '';
       if (lenis) open ? lenis.stop() : lenis.start();
+      onScroll();
       if (open && hasGsap && !reduce) gsap.fromTo('.nk a', {opacity:0, y:25}, {opacity:1, y:0, stagger:.06, duration:.4, ease:'power3.out', overwrite:true});
     }
     nt.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')); });
@@ -523,11 +625,72 @@
         if (!t) return;
         e.preventDefault();
         if (nav.classList.contains('open')) setMenu(false);
+        if (a.dataset.inquiry) document.getElementById('iq').value = a.dataset.inquiry;
         var top = id === '#hero' ? 0 : t.getBoundingClientRect().top + window.scrollY - 80;
         if (lenis) lenis.scrollTo(top);
         else window.scrollTo({top: top, behavior: reduce ? 'auto' : 'smooth'});
       });
     });
+
+    // Lightbox for gallery photos and artist cards
+    var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+    var lbPrev = document.getElementById('lb-prev'), lbNext = document.getElementById('lb-next');
+    var lbList = [], lbI = 0, lbLast = null, lbToken = 0;
+    function lbShow(i){
+      lbI = (i + lbList.length) % lbList.length;
+      var el = lbList[lbI], im = el.querySelector('img'), cap = el.querySelector('.gcl, .fa-name');
+      var src = im.currentSrc || im.src, t = ++lbToken;
+      lbImg.classList.add('sw');
+      var pre = new Image();
+      pre.onload = pre.onerror = function(){
+        if (t !== lbToken) return;
+        lbImg.src = src; lbImg.alt = im.alt; lbCap.textContent = cap ? cap.textContent : '';
+        requestAnimationFrame(function(){ lbImg.classList.remove('sw'); });
+      };
+      pre.src = src;
+    }
+    function lbOpen(el){
+      lbLast = el;
+      lbList = [].slice.call(document.querySelectorAll('[data-lb="' + el.dataset.lb + '"]'));
+      lbPrev.hidden = lbNext.hidden = lbList.length < 2;
+      lb.hidden = false;
+      requestAnimationFrame(function(){ lb.classList.add('on'); });
+      lbShow(lbList.indexOf(el));
+      html.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
+      document.getElementById('lb-x').focus({preventScroll:true});
+    }
+    function lbClose(){
+      if (lb.hidden) return;
+      lb.classList.remove('on');
+      setTimeout(function(){ lb.hidden = true; lbImg.removeAttribute('src'); }, 300);
+      html.style.overflow = '';
+      if (lenis) lenis.start();
+      if (lbLast) lbLast.focus({preventScroll:true});
+    }
+    document.querySelectorAll('[data-lb]').forEach(function(el){
+      el.addEventListener('click', function(){ lbOpen(el); });
+      if (el.tagName !== 'BUTTON') el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(el); }
+      });
+    });
+    document.getElementById('lb-x').addEventListener('click', lbClose);
+    lbPrev.addEventListener('click', function(e){ e.stopPropagation(); lbShow(lbI - 1); });
+    lbNext.addEventListener('click', function(e){ e.stopPropagation(); lbShow(lbI + 1); });
+    lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('lb-f')) lbClose(); });
+    document.addEventListener('keydown', function(e){
+      if (lb.hidden) return;
+      if (e.key === 'Escape') lbClose();
+      else if (e.key === 'ArrowLeft' && lbList.length > 1) lbShow(lbI - 1);
+      else if (e.key === 'ArrowRight' && lbList.length > 1) lbShow(lbI + 1);
+    });
+    var tx0 = null;
+    lb.addEventListener('touchstart', function(e){ tx0 = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', function(e){
+      if (tx0 === null || lbList.length < 2) return;
+      var dx = e.changedTouches[0].clientX - tx0; tx0 = null;
+      if (Math.abs(dx) > 50) lbShow(lbI + (dx < 0 ? 1 : -1));
+    }, {passive:true});
 
     // Contact form (Web3Forms) with meme popup
     var form = document.getElementById('cf'), popup = document.getElementById('meme-popup'), popupTimer;
@@ -594,11 +757,18 @@
       });
     }
 
-    // Preloader: at least ~1.4s for the meme, closes once the page has loaded (max 4s)
+    // Preloader: first visit of the session only. At least ~1.4s for the meme,
+    // closes once the page has loaded (max 4s).
+    window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+    if (html.classList.contains('seen')) {
+      pre.remove();
+      if (lenis) lenis.start();
+      heroAnim(.05);
+    } else {
     var minDone = false, loaded = document.readyState === 'complete', closed = false;
     gsap.to('#pre-meme', {opacity:1, scale:1, duration:.5, ease:'back.out(1.4)', delay:.1});
     gsap.to('#pf', {width:'100%', duration:1.4, ease:'power2.inOut', onComplete:function(){ minDone = true; closePre(); }});
-    window.addEventListener('load', function(){ loaded = true; closePre(); ScrollTrigger.refresh(); });
+    window.addEventListener('load', function(){ loaded = true; closePre(); });
     setTimeout(function(){ loaded = true; closePre(); }, 4000);
     function closePre(){
       if (closed || !minDone || !loaded) return;
@@ -608,11 +778,12 @@
         if (lenis) lenis.start();
         ScrollTrigger.refresh();
       }});
-      heroAnim();
+      heroAnim(.35);
+    }
     }
 
-    function heroAnim(){
-      gsap.timeline({defaults:{ease:'power3.out'}, delay:.35})
+    function heroAnim(delay){
+      gsap.timeline({defaults:{ease:'power3.out'}, delay:delay})
         .from('.hb', {opacity:0, y:20, duration:.7})
         .to('.ht .li', {y:0, duration:1, stagger:.12}, '-=.4')
         .from('.hd', {opacity:0, y:25, duration:.7}, '-=.5')
