@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--black:#000;--g9:#111;--g8:#1a1a1a;--g7:#2a2a2a;--g5:#6e6e73;--g4:#86868b;--g3:#a1a1a6;--w:#f5f5f7;--pw:#fff;--ac:#2997ff;--gold:#d4a855;--rs:16px;--rm:24px;--rl:32px;--rxl:40px;--rf:100px}
+    :root{--black:#000;--g9:#111;--g8:#1a1a1a;--g7:#2a2a2a;--g5:#7d7d83;--g4:#86868b;--g3:#a1a1a6;--w:#f5f5f7;--pw:#fff;--ac:#2997ff;--gold:#d4a855;--rs:16px;--rm:24px;--rl:32px;--rxl:40px;--rf:100px}
     *{margin:0;padding:0;box-sizing:border-box}
     html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}
     html.loading{overflow:hidden}
@@ -76,7 +76,7 @@
     nav::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);opacity:0;transition:opacity .5s cubic-bezier(.16,1,.3,1);pointer-events:none}
     nav.sc::before{opacity:1}
     .ni{position:relative;max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-    .nl{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.5px}
+    .nl{padding:12px 0;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.5px}
     .nk{display:flex;gap:36px;align-items:center}
     .nk a{font-size:13px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:var(--g3);transition:color .3s;position:relative}
     .nk a:hover{color:var(--pw)}
@@ -221,10 +221,10 @@
     .fg label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--g5);margin-bottom:10px;display:block}
     .fg input,.fg textarea,.fg select{color-scheme:dark;width:100%;padding:14px 0;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.1);color:var(--pw);font-family:inherit;font-size:16px;transition:border-color .3s;outline:none;border-radius:0;-webkit-appearance:none}
     .fg input:focus,.fg textarea:focus,.fg select:focus{border-bottom-color:var(--ac)}
-    .fg input::placeholder,.fg textarea::placeholder{color:var(--g7)}
+    .fg input::placeholder,.fg textarea::placeholder{color:#5f5f64}
     .fg textarea{resize:none}.fg select{cursor:pointer;color:var(--g4)}
     .fg select option{background:var(--g9);color:var(--w)}
-    .fg .opt{text-transform:none;letter-spacing:0;color:var(--g7);font-weight:500}
+    .fg .opt{text-transform:none;letter-spacing:0;color:var(--g5);font-weight:500}
     .fg input[type=date]{min-height:49px}
     .fg input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.6);cursor:pointer}
 
@@ -325,6 +325,7 @@
     <button type="button" class="nt" id="nt" aria-label="Open menu" aria-expanded="false" aria-controls="nk" data-h><span></span><span></span></button>
   </div></nav>
 
+  <main id="main">
   <section class="hero" id="hero" aria-label="About Aalsiiindian">
     <div class="hero-glow"></div>
     <div class="hero-in">
@@ -355,19 +356,19 @@
   </div>
 
   <!-- Stats Marquee -->
-  <div class="mq" aria-label="Key statistics"><div class="mt">
+  <div class="mq" role="region" aria-label="Key statistics"><div class="mt">
     <div class="mi"><span class="mn">245K+</span><span class="ml">Followers</span></div><div class="md2"></div>
     <div class="mi"><span class="mn">25+</span><span class="ml">Live Shows</span></div><div class="md2"></div>
     <div class="mi"><span class="mn">50+</span><span class="ml">Brand Partners</span></div><div class="md2"></div>
     <div class="mi"><span class="mn">5+</span><span class="ml">Years Experience</span></div><div class="md2"></div>
-    <div class="mi"><span class="mn">245K+</span><span class="ml">Followers</span></div><div class="md2"></div>
-    <div class="mi"><span class="mn">25+</span><span class="ml">Live Shows</span></div><div class="md2"></div>
-    <div class="mi"><span class="mn">50+</span><span class="ml">Brand Partners</span></div><div class="md2"></div>
-    <div class="mi"><span class="mn">5+</span><span class="ml">Years Experience</span></div><div class="md2"></div>
+    <div class="mi" aria-hidden="true"><span class="mn">245K+</span><span class="ml">Followers</span></div><div class="md2"></div>
+    <div class="mi" aria-hidden="true"><span class="mn">25+</span><span class="ml">Live Shows</span></div><div class="md2"></div>
+    <div class="mi" aria-hidden="true"><span class="mn">50+</span><span class="ml">Brand Partners</span></div><div class="md2"></div>
+    <div class="mi" aria-hidden="true"><span class="mn">5+</span><span class="ml">Years Experience</span></div><div class="md2"></div>
   </div></div>
 
   <!-- Brand Marquee Bar -->
-  <div class="brand-mq" aria-label="Brands worked with"><div class="brand-mt">
+  <div class="brand-mq" role="region" aria-label="Brands worked with"><div class="brand-mt">
     <div class="brand-mi"><span>Pearson</span></div><div class="brand-dot"></div>
     <div class="brand-mi"><span>Blue Jays</span></div><div class="brand-dot"></div>
     <div class="brand-mi"><span>Jio</span></div><div class="brand-dot"></div>
@@ -376,14 +377,14 @@
     <div class="brand-mi"><span>Toyota</span></div><div class="brand-dot"></div>
     <div class="brand-mi"><span>Publicis</span></div><div class="brand-dot"></div>
     <div class="brand-mi"><span>Saatchi</span></div><div class="brand-dot"></div>
-    <div class="brand-mi"><span>Pearson</span></div><div class="brand-dot"></div>
-    <div class="brand-mi"><span>Blue Jays</span></div><div class="brand-dot"></div>
-    <div class="brand-mi"><span>Jio</span></div><div class="brand-dot"></div>
-    <div class="brand-mi"><span>Rogers</span></div><div class="brand-dot"></div>
-    <div class="brand-mi"><span>Metrolinx</span></div><div class="brand-dot"></div>
-    <div class="brand-mi"><span>Toyota</span></div><div class="brand-dot"></div>
-    <div class="brand-mi"><span>Publicis</span></div><div class="brand-dot"></div>
-    <div class="brand-mi"><span>Saatchi</span></div><div class="brand-dot"></div>
+    <div class="brand-mi" aria-hidden="true"><span>Pearson</span></div><div class="brand-dot"></div>
+    <div class="brand-mi" aria-hidden="true"><span>Blue Jays</span></div><div class="brand-dot"></div>
+    <div class="brand-mi" aria-hidden="true"><span>Jio</span></div><div class="brand-dot"></div>
+    <div class="brand-mi" aria-hidden="true"><span>Rogers</span></div><div class="brand-dot"></div>
+    <div class="brand-mi" aria-hidden="true"><span>Metrolinx</span></div><div class="brand-dot"></div>
+    <div class="brand-mi" aria-hidden="true"><span>Toyota</span></div><div class="brand-dot"></div>
+    <div class="brand-mi" aria-hidden="true"><span>Publicis</span></div><div class="brand-dot"></div>
+    <div class="brand-mi" aria-hidden="true"><span>Saatchi</span></div><div class="brand-dot"></div>
   </div></div>
 
   <!-- Portfolio -->
@@ -484,10 +485,10 @@
       <p class="sd">Looking to hire a comedian in Toronto? Need a professional MC for your next event? Here's how I can help.</p>
     </div>
     <div class="sg">
-      <a href="#contact" class="sc2" data-h data-inquiry="Comedy Show Booking" aria-label="Enquire about Stand-Up Comedy"><div class="sn">01</div><h3>Stand-Up Comedy</h3><p>Book Aalsiiindian for high-energy stand-up comedy shows in Toronto, the GTA, and across Canada. Relatable humor, sharp cultural observations, and clean comedy that connects with diverse audiences at comedy clubs, festivals, corporate events, Diwali parties, and private celebrations.</p><span class="sa">Enquire &rarr;</span></a>
-      <a href="#contact" class="sc2" data-h data-inquiry="Event Hosting / MC" aria-label="Enquire about Event Hosting & MC"><div class="sn">02</div><h3>Event Hosting & MC</h3><p>Professional event host and master of ceremonies for concerts, corporate events, product launches, Navratri celebrations, Garba nights, Dandiya events, award shows, galas, weddings, and community celebrations. Hosted artists like Kinjal Dave, Falguni Pathak, and Aishwarya Majmudar.</p><span class="sa">Enquire &rarr;</span></a>
-      <a href="#contact" class="sc2" data-h data-inquiry="Brand Partnership" aria-label="Enquire about Brand Collaborations"><div class="sn">03</div><h3>Brand Collaborations</h3><p>Authentic influencer marketing and brand partnerships that resonate with 245K+ engaged Instagram followers. From sponsored content to campaign ambassadorships, delivering measurable results for brands targeting South Asian, Gujarati, and millennial audiences across Canada.</p><span class="sa">Enquire &rarr;</span></a>
-      <a href="#contact" class="sc2" data-h data-inquiry="Content Creation" aria-label="Enquire about Content Creation"><div class="sn">04</div><h3>Content Creation</h3><p>Viral-worthy comedy content, skits, reels, and entertaining videos for Instagram, YouTube, and digital marketing campaigns. Creative storytelling in English, Hindi, and Gujarati that drives engagement and brand awareness.</p><span class="sa">Enquire &rarr;</span></a>
+      <a href="#contact" class="sc2" data-h data-inquiry="Comedy Show Booking"><div class="sn">01</div><h3>Stand-Up Comedy</h3><p>Book Aalsiiindian for high-energy stand-up comedy shows in Toronto, the GTA, and across Canada. Relatable humor, sharp cultural observations, and clean comedy that connects with diverse audiences at comedy clubs, festivals, corporate events, Diwali parties, and private celebrations.</p><span class="sa">Enquire &rarr;</span></a>
+      <a href="#contact" class="sc2" data-h data-inquiry="Event Hosting / MC"><div class="sn">02</div><h3>Event Hosting & MC</h3><p>Professional event host and master of ceremonies for concerts, corporate events, product launches, Navratri celebrations, Garba nights, Dandiya events, award shows, galas, weddings, and community celebrations. Hosted artists like Kinjal Dave, Falguni Pathak, and Aishwarya Majmudar.</p><span class="sa">Enquire &rarr;</span></a>
+      <a href="#contact" class="sc2" data-h data-inquiry="Brand Partnership"><div class="sn">03</div><h3>Brand Collaborations</h3><p>Authentic influencer marketing and brand partnerships that resonate with 245K+ engaged Instagram followers. From sponsored content to campaign ambassadorships, delivering measurable results for brands targeting South Asian, Gujarati, and millennial audiences across Canada.</p><span class="sa">Enquire &rarr;</span></a>
+      <a href="#contact" class="sc2" data-h data-inquiry="Content Creation"><div class="sn">04</div><h3>Content Creation</h3><p>Viral-worthy comedy content, skits, reels, and entertaining videos for Instagram, YouTube, and digital marketing campaigns. Creative storytelling in English, Hindi, and Gujarati that drives engagement and brand awareness.</p><span class="sa">Enquire &rarr;</span></a>
     </div>
   </div></section>
 
@@ -514,7 +515,7 @@
       <input type="hidden" name="access_key" value="eb587dcf-a08d-4fe7-a2d0-b82261994e50">
       <input type="hidden" name="subject" value="New Inquiry from aalsiiindian.com">
       <input type="hidden" name="from_name" value="Aalsiiindian Website">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1">
       <div class="fr">
         <div class="fg"><label for="ni2">Name</label><input type="text" name="name" placeholder="Your name" required id="ni2" autocomplete="name"></div>
         <div class="fg"><label for="ei">Email</label><input type="email" name="email" placeholder="your@email.com" required id="ei" autocomplete="email"></div>
@@ -553,7 +554,7 @@
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
     <button type="button" class="lb-x" id="lb-x" aria-label="Close">&times;</button>
     <button type="button" class="lb-n lb-prev" id="lb-prev" aria-label="Previous photo">&larr;</button>
-    <figure class="lb-f"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <figure class="lb-f"><img id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption id="lb-cap"></figcaption></figure>
     <button type="button" class="lb-n lb-next" id="lb-next" aria-label="Next photo">&rarr;</button>
   </div>
 
@@ -562,8 +563,9 @@
     <img src="img/meme-bye.webp" alt="Khatam, Tata, Bye Bye, Goodbye Gaya — end of page meme" loading="lazy" width="500" height="666">
     <p>Khatam. Tata. Bye Bye. Goodbye Gaya!</p>
   </div>
+  </main>
 
-  <footer role="contentinfo"><div class="fi">
+  <footer><div class="fi">
     <div class="fc">&copy; 2026 Aalsiiindian. All rights reserved.</div>
     <div class="fl">
       <a href="https://instagram.com/aalsiiindian" target="_blank" rel="noopener noreferrer" data-h>Instagram</a>
@@ -635,7 +637,7 @@
     // Lightbox for gallery photos and artist cards
     var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
     var lbPrev = document.getElementById('lb-prev'), lbNext = document.getElementById('lb-next');
-    var lbList = [], lbI = 0, lbLast = null, lbToken = 0;
+    var lbList = [], lbI = 0, lbLast = null, lbToken = 0, lbTimer;
     function lbShow(i){
       lbI = (i + lbList.length) % lbList.length;
       var el = lbList[lbI], im = el.querySelector('img'), cap = el.querySelector('.gcl, .fa-name');
@@ -653,6 +655,7 @@
       lbLast = el;
       lbList = [].slice.call(document.querySelectorAll('[data-lb="' + el.dataset.lb + '"]'));
       lbPrev.hidden = lbNext.hidden = lbList.length < 2;
+      clearTimeout(lbTimer);
       lb.hidden = false;
       requestAnimationFrame(function(){ lb.classList.add('on'); });
       lbShow(lbList.indexOf(el));
@@ -663,7 +666,7 @@
     function lbClose(){
       if (lb.hidden) return;
       lb.classList.remove('on');
-      setTimeout(function(){ lb.hidden = true; lbImg.removeAttribute('src'); }, 300);
+      lbTimer = setTimeout(function(){ lb.hidden = true; }, 300);
       html.style.overflow = '';
       if (lenis) lenis.start();
       if (lbLast) lbLast.focus({preventScroll:true});
@@ -680,7 +683,13 @@
     lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('lb-f')) lbClose(); });
     document.addEventListener('keydown', function(e){
       if (lb.hidden) return;
-      if (e.key === 'Escape') lbClose();
+      if (e.key === 'Tab') {
+        var f = [].slice.call(lb.querySelectorAll('button')).filter(function(x){ return !x.hidden; });
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+      else if (e.key === 'Escape') lbClose();
       else if (e.key === 'ArrowLeft' && lbList.length > 1) lbShow(lbI - 1);
       else if (e.key === 'ArrowRight' && lbList.length > 1) lbShow(lbI + 1);
     });
