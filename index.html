@@ -37,24 +37,26 @@
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I book Aalsiiindian for a comedy show?","acceptedAnswer":{"@type":"Answer","text":"You can book Aalsiiindian for stand-up comedy shows, corporate events, or private parties by filling out the contact form on aalsiiindian.com or emailing pratik@aalsiiindian.com."}},{"@type":"Question","name":"What events has Aalsiiindian hosted?","acceptedAnswer":{"@type":"Answer","text":"Aalsiiindian has hosted live concerts featuring Kinjal Dave, Falguni Pathak's Navratri celebrations, Aishwarya Majmudar's performances, and numerous corporate and community events across Toronto and Canada."}},{"@type":"Question","name":"Does Aalsiiindian do brand collaborations?","acceptedAnswer":{"@type":"Answer","text":"Yes! With 245K+ Instagram followers, Aalsiiindian partners with brands for sponsored content, campaign ambassadorships, and influencer marketing targeting South Asian and millennial audiences."}},{"@type":"Question","name":"Where is Aalsiiindian based?","acceptedAnswer":{"@type":"Answer","text":"Aalsiiindian (Pratik Chaudhary) is based in Toronto, Ontario, Canada and is available for events across the GTA and nationwide."}}]}
   </script>
 
+  <script>document.documentElement.className+=" js loading";</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--black:#000;--g9:#111;--g8:#1a1a1a;--g7:#2a2a2a;--g5:#6e6e73;--g4:#86868b;--g3:#a1a1a6;--w:#f5f5f7;--pw:#fff;--ac:#2997ff;--gold:#d4a855;--rs:16px;--rm:24px;--rl:32px;--rxl:40px;--rf:100px}
     *{margin:0;padding:0;box-sizing:border-box}
-    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
-    body{font-family:'Inter',-apple-system,system-ui,sans-serif;background:var(--black);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:none}
-    @media(max-width:768px){body{cursor:auto}}
+    html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}
+    html.loading{overflow:hidden}
+    body{font-family:'Inter',-apple-system,system-ui,sans-serif;background:var(--black);color:var(--w);overflow-x:hidden;-webkit-font-smoothing:antialiased}
     ::selection{background:rgba(41,151,255,.3);color:var(--pw)}
     a{color:inherit;text-decoration:none}
     img{border-radius:var(--rl)}
 
-    .cur{position:fixed;width:20px;height:20px;border-radius:50%;background:var(--pw);pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:transform .15s;transform:translate(-50%,-50%)}
-    .cur.h{transform:translate(-50%,-50%) scale(3.5)}
-    .curt{position:fixed;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .3s}
-    .curt.h{width:60px;height:60px;border-color:var(--ac)}
-    @media(max-width:768px){.cur,.curt{display:none}}
+    .cur,.curt{display:none;position:fixed;top:0;left:0;border-radius:50%;pointer-events:none;opacity:0;will-change:transform}
+    .cur{width:20px;height:20px;background:var(--pw);z-index:9999;mix-blend-mode:difference}
+    .curt{width:40px;height:40px;border:1px solid rgba(255,255,255,.2);z-index:9998;transition:border-color .3s}
+    .curt.h{border-color:var(--ac)}
+    .has-cursor,.has-cursor *{cursor:none!important}
+    .has-cursor .cur,.has-cursor .curt{display:block}
 
     /* Preloader with meme */
     .pre{position:fixed;inset:0;background:var(--black);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px}
@@ -64,27 +66,35 @@
     .pre-b{width:200px;height:2px;background:var(--g7);border-radius:var(--rf);overflow:hidden}
     .pre-f{width:0%;height:100%;background:var(--pw);border-radius:var(--rf)}
 
-    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 clamp(24px,4vw,60px);transition:all .6s cubic-bezier(.16,1,.3,1)}
-    nav.sc{background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
-    .ni{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 clamp(24px,4vw,60px)}
+    nav::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);opacity:0;transition:opacity .5s cubic-bezier(.16,1,.3,1);pointer-events:none}
+    nav.sc::before{opacity:1}
+    .ni{position:relative;max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 0}
     .nl{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.5px}
     .nk{display:flex;gap:36px;align-items:center}
     .nk a{font-size:13px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:var(--g3);transition:color .3s;position:relative}
     .nk a:hover{color:var(--pw)}
     .nk a::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:1px;background:var(--pw);transform:scaleX(0);transform-origin:right;transition:transform .3s}
     .nk a:hover::after{transform:scaleX(1);transform-origin:left}
-    .nt{display:none;flex-direction:column;gap:6px;cursor:pointer;padding:10px;z-index:200}
-    .nt span{width:24px;height:1.5px;background:var(--w);transition:all .3s;border-radius:2px}
-    @media(max-width:768px){.nk{display:none}.nt{display:flex}}
+    .nt{display:none;flex-direction:column;gap:6px;cursor:pointer;padding:10px;position:relative;z-index:200;background:none;border:0;-webkit-tap-highlight-color:transparent}
+    .nt span{width:24px;height:1.5px;background:var(--w);transition:transform .35s cubic-bezier(.16,1,.3,1);border-radius:2px}
+    nav.open .nt span:first-child{transform:translateY(3.75px) rotate(45deg)}
+    nav.open .nt span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+    @media(max-width:768px){
+      .nt{display:flex}
+      .nk{position:fixed;inset:0;background:rgba(0,0,0,.96);flex-direction:column;justify-content:center;gap:36px;z-index:150;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+      .nk a{font-size:22px;color:var(--w)}
+      nav.open .nk{opacity:1;visibility:visible}
+    }
 
-    .hero{min-height:100vh;display:flex;align-items:center;padding:clamp(140px,18vh,220px) clamp(24px,4vw,60px) clamp(80px,10vh,160px);position:relative;overflow:hidden}
+    .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(140px,18vh,220px) clamp(24px,4vw,60px) clamp(80px,10vh,160px);position:relative;overflow:hidden}
     .hero-glow{position:absolute;top:-40%;right:-15%;width:70vw;height:70vw;background:radial-gradient(circle,rgba(41,151,255,.05) 0%,transparent 65%);pointer-events:none}
     .hero-in{max-width:1400px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:center}
     .hb{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border:1px solid rgba(255,255,255,.1);border-radius:var(--rf);font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--g3);margin-bottom:36px;backdrop-filter:blur(10px)}
     .pd{width:6px;height:6px;border-radius:50%;background:#30d158;animation:pulse 2s ease-in-out infinite}
     @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
     .ht{font-family:'Space Grotesk',sans-serif;font-size:clamp(64px,10vw,144px);font-weight:700;line-height:.88;letter-spacing:-4px;margin-bottom:32px}
-    .ht .ln{display:block;overflow:hidden}.ht .li{display:block;transform:translateY(110%)}
+    .ht .ln{display:block;overflow:hidden}.ht .li{display:block}.js .ht .li{transform:translateY(110%)}
     .ht .ol{-webkit-text-stroke:1.5px var(--w);color:transparent}
     .hd{font-size:clamp(16px,1.6vw,20px);line-height:1.65;color:var(--g4);max-width:460px;margin-bottom:44px}
     .hc{display:flex;gap:14px;flex-wrap:wrap}
@@ -96,7 +106,7 @@
     .hiw img{width:100%;height:100%;object-fit:cover;border-radius:0}
     .hio{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.35) 100%);pointer-events:none}
     .hit{position:absolute;bottom:28px;left:28px;padding:8px 16px;background:rgba(0,0,0,.5);backdrop-filter:blur(12px);border-radius:var(--rs);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.8)}
-    @media(max-width:1024px){.hero-in{grid-template-columns:1fr}.hiw{max-height:500px;max-width:400px}}
+    @media(max-width:1024px){.hero-in{grid-template-columns:1fr}.hiw{max-height:500px;max-width:400px;width:100%}}
     @media(max-width:768px){.hero{min-height:auto;padding-top:140px}.ht{letter-spacing:-2px}}
 
     /* Meme background section above marquee */
@@ -110,7 +120,7 @@
 
     /* Marquees */
     .mq{padding:48px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden}
-    .mt{display:flex;animation:mq 25s linear infinite;width:fit-content}.mt:hover{animation-play-state:paused}
+    .mt{display:flex;animation:mq 25s linear infinite;width:fit-content;will-change:transform}.mt:hover{animation-play-state:paused}
     @keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
     .mi{display:flex;align-items:center;gap:clamp(16px,2.5vw,32px);padding:0 clamp(28px,4vw,56px);white-space:nowrap}
     .mn{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-2px}
@@ -119,7 +129,7 @@
 
     /* Brand marquee */
     .brand-mq{padding:36px 0;border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden}
-    .brand-mt{display:flex;animation:brandmq 20s linear infinite;width:fit-content}
+    .brand-mt{display:flex;animation:brandmq 20s linear infinite;width:fit-content;will-change:transform}
     .brand-mt:hover{animation-play-state:paused}
     @keyframes brandmq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
     .brand-mi{padding:0 clamp(32px,5vw,64px);white-space:nowrap;display:flex;align-items:center;gap:8px}
@@ -141,6 +151,7 @@
     .gco{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.7) 100%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:24px}
     .gc:hover .gco{opacity:1}
     .gcl{font-size:14px;font-weight:600;letter-spacing:.5px}
+    @media(hover:none){.gco{opacity:1}}
     @media(max-width:640px){.gg{grid-template-columns:repeat(2,1fr);gap:8px}}
 
     .fa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -163,7 +174,7 @@
 
     .bts{padding:clamp(100px,14vh,220px) clamp(24px,4vw,60px);text-align:center}
     .bt{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4.5vw,64px);font-weight:700;letter-spacing:-1.5px;line-height:1.25;max-width:900px;margin:0 auto}
-    .bt .wd{display:inline;color:var(--g7);transition:color .3s}
+    .bt .wd{display:inline;color:var(--g7)}
 
     .eg{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
     .ec{padding:clamp(36px,3.5vw,56px);border-radius:var(--rl);background:var(--g9);border:1px solid rgba(255,255,255,.04);transition:all .5s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
@@ -208,7 +219,7 @@
     @media(max-width:640px){.fr{grid-template-columns:1fr}}
 
     /* Form success meme popup */
-    .meme-popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9000;align-items:center;justify-content:center;flex-direction:column;gap:24px;backdrop-filter:blur(10px)}
+    .meme-popup{display:none;cursor:pointer;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9000;align-items:center;justify-content:center;flex-direction:column;gap:24px;backdrop-filter:blur(10px)}
     .meme-popup.show{display:flex}
     .meme-popup img{width:280px;border-radius:var(--rl);animation:memeIn .5s cubic-bezier(.16,1,.3,1)}
     .meme-popup p{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:#30d158}
@@ -227,8 +238,9 @@
     .fl a:hover{color:var(--pw)}
     @media(max-width:640px){.fi{flex-direction:column;gap:16px;text-align:center}}
 
-    img[loading="lazy"]{opacity:0;transition:opacity .5s ease}
-    img[loading="lazy"].loaded{opacity:1}
+    .js img[loading="lazy"]{opacity:0;transition:opacity .5s ease}
+    .js img[loading="lazy"].loaded{opacity:1}
+    @media(prefers-reduced-motion:reduce){.mt,.brand-mt,.pd{animation:none}*{transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
@@ -236,29 +248,29 @@
 
   <!-- Preloader with Meme 1: Ruko zara sabar karo -->
   <div class="pre" id="pre">
-    <img src="img/meme-loading.jpg" alt="Ruko zara, sabar karo — loading meme" class="pre-meme" id="pre-meme">
+    <img src="img/meme-loading.jpg" alt="Ruko zara, sabar karo — loading meme" class="pre-meme" id="pre-meme" width="400" height="622">
     <div class="pre-t">AALSIIINDIAN</div>
     <div class="pre-sub">Ruko zara... sabar karo</div>
     <div class="pre-b"><div class="pre-f" id="pf"></div></div>
   </div>
 
   <!-- Meme 2: Form success popup -->
-  <div class="meme-popup" id="meme-popup">
-    <img src="img/meme-sent.jpg" alt="Abhi maza aayega na bhidu — message sent">
+  <div class="meme-popup" id="meme-popup" role="status" aria-live="polite">
+    <img src="img/meme-sent.jpg" alt="Abhi maza aayega na bhidu — message sent" width="400" height="400">
     <p>Message Sent!</p>
     <div style="font-size:14px;color:var(--g4)">Abhi maza aayega na bhidu</div>
   </div>
 
   <nav id="nav"><div class="ni">
-    <a href="#" class="nl" data-h>AALSIIINDIAN</a>
-    <div class="nk">
+    <a href="#hero" class="nl" data-h>AALSIIINDIAN</a>
+    <div class="nk" id="nk">
       <a href="#work" data-h>Work</a>
       <a href="#events" data-h>Events</a>
       <a href="#pro" data-h>Professional</a>
       <a href="#svc" data-h>Services</a>
       <a href="#contact" data-h>Contact</a>
     </div>
-    <div class="nt" id="nt" data-h><span></span><span></span></div>
+    <button type="button" class="nt" id="nt" aria-label="Open menu" aria-expanded="false" aria-controls="nk" data-h><span></span><span></span></button>
   </div></nav>
 
   <section class="hero" id="hero" aria-label="About Aalsiiindian">
@@ -274,7 +286,7 @@
         </div>
       </div>
       <div class="hiw" id="hi">
-        <img src="img/hero.jpg" alt="Aalsiiindian — Pratik Chaudhary performing stand-up comedy on stage in Toronto" width="800" height="1067">
+        <img src="img/hero.jpg" alt="Aalsiiindian — Pratik Chaudhary performing stand-up comedy on stage in Toronto" width="800" height="1273" fetchpriority="high">
         <div class="hio"></div>
         <div class="hit">245K+ Followers</div>
       </div>
@@ -283,9 +295,10 @@
 
   <!-- Meme 3: "Picture abhi baaki hai" background section -->
   <div class="meme-bg" id="meme-bg">
-    <div class="meme-bg-img"><img src="img/meme-bg.jpg" alt="Picture abhi baaki hai mere dost" loading="lazy"></div>
+    <div class="meme-bg-img"><img src="img/meme-bg.jpg" alt="" loading="lazy" width="1400" height="1400"></div>
     <div class="meme-bg-overlay"></div>
     <div class="meme-bg-content">
+      <p class="stl">Picture abhi baaki hai, mere dost!</p>
     </div>
   </div>
 
@@ -329,15 +342,15 @@
       <p class="sd">High-energy stand-up comedy performances, live event hosting, and unforgettable moments from stages across Toronto, the GTA, and Canada.</p>
     </div>
     <div class="gg">
-      <div class="gc" data-h><img src="img/gallery-1.jpg" alt="Aalsiiindian hosting Kinjal Dave Live concert in Toronto — hire comedian for event" loading="lazy" width="600" height="600"><div class="gco"><span class="gcl">Hosting · Kinjal Dave Live</span></div></div>
-      <div class="gc" data-h><img src="img/gallery-3.jpg" alt="Aalsiiindian stand-up comedy night — book comedian Toronto" loading="lazy" width="600" height="600"><div class="gco"><span class="gcl">Comedy Night</span></div></div>
-      <div class="gc" data-h><img src="img/gallery-8.jpg" alt="Aalsiiindian performing stand-up comedy — hire Indian comedian Toronto" loading="lazy" width="600" height="600"><div class="gco"><span class="gcl">Stand-up Night</span></div></div>
+      <div class="gc" data-h><img src="img/gallery-1.jpg" alt="Aalsiiindian hosting Kinjal Dave Live concert in Toronto — hire comedian for event" loading="lazy" width="600" height="480"><div class="gco"><span class="gcl">Hosting · Kinjal Dave Live</span></div></div>
+      <div class="gc" data-h><img src="img/gallery-3.jpg" alt="Aalsiiindian stand-up comedy night — book comedian Toronto" loading="lazy" width="600" height="658"><div class="gco"><span class="gcl">Comedy Night</span></div></div>
+      <div class="gc" data-h><img src="img/gallery-8.jpg" alt="Aalsiiindian performing stand-up comedy — hire Indian comedian Toronto" loading="lazy" width="600" height="955"><div class="gco"><span class="gcl">Stand-up Night</span></div></div>
     </div>
   </div></section>
 
   <!-- Banner -->
   <div class="fs"><div class="fic">
-    <img src="img/banner.jpg" alt="Aalsiiindian hosting sold-out concert — book event host Toronto Canada" loading="lazy" width="1200" height="500">
+    <img src="img/banner.jpg" alt="Aalsiiindian hosting sold-out concert — book event host Toronto Canada" loading="lazy" width="1200" height="800">
     <div class="fo"><div class="ft">From hosting sold-out concerts to headlining comedy nights — bringing energy to every stage.</div></div>
   </div></div>
 
@@ -350,7 +363,7 @@
     </div>
     <div class="fa-grid">
       <div class="fa-card" data-h>
-        <div class="fa-img"><img src="img/kinjal-dave.jpg" alt="Kinjal Dave performing live on stage in colorful Gujarati lehenga — concert hosted by Aalsiiindian in Toronto Canada" loading="lazy" width="700" height="525"></div>
+        <div class="fa-img"><img src="img/kinjal-dave.jpg" alt="Kinjal Dave performing live on stage in colorful Gujarati lehenga — concert hosted by Aalsiiindian in Toronto Canada" loading="lazy" width="700" height="875"></div>
         <div class="fa-body">
           <span class="fa-tag">Concert Host</span>
           <h3 class="fa-name">Kinjal Dave</h3>
@@ -358,7 +371,7 @@
         </div>
       </div>
       <div class="fa-card" data-h>
-        <div class="fa-img"><img src="img/falguni-pathak.jpg" alt="Falguni Pathak performing live with massive crowd at Navratri event — hosted by Aalsiiindian as MC" loading="lazy" width="700" height="525"></div>
+        <div class="fa-img"><img src="img/falguni-pathak.jpg" alt="Falguni Pathak performing live with massive crowd at Navratri event — hosted by Aalsiiindian as MC" loading="lazy" width="700" height="393"></div>
         <div class="fa-body">
           <span class="fa-tag">Navratri MC</span>
           <h3 class="fa-name">Falguni Pathak</h3>
@@ -366,7 +379,7 @@
         </div>
       </div>
       <div class="fa-card" data-h>
-        <div class="fa-img"><img src="img/aishwarya-majmudar.jpg" alt="Aishwarya Majmudar performing live on stage — event hosted by Aalsiiindian" loading="lazy" width="700" height="525"></div>
+        <div class="fa-img"><img src="img/aishwarya-majmudar.jpg" alt="Aishwarya Majmudar performing live on stage — event hosted by Aalsiiindian" loading="lazy" width="640" height="800"></div>
         <div class="fa-body">
           <span class="fa-tag">Event Host</span>
           <h3 class="fa-name">Aishwarya Majmudar</h3>
@@ -451,7 +464,7 @@
 
   <!-- Meme 4: "Goodbye Gaya" at the very end -->
   <div class="footer-meme" id="footer-meme">
-    <img src="img/meme-bye.jpg" alt="Khatam, Tata, Bye Bye, Goodbye Gaya — end of page meme" loading="lazy">
+    <img src="img/meme-bye.jpg" alt="Khatam, Tata, Bye Bye, Goodbye Gaya — end of page meme" loading="lazy" width="500" height="666">
     <p>Khatam. Tata. Bye Bye. Goodbye Gaya!</p>
   </div>
 
@@ -467,162 +480,191 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script>
-  window.addEventListener('load', function() {
-    // Lazy load
+  document.addEventListener('DOMContentLoaded', function() {
+    var html = document.documentElement;
+    var pre = document.getElementById('pre');
+    var nav = document.getElementById('nav');
+    var hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var lenis = null;
+    if ('scrollRestoration' in history && !location.hash) history.scrollRestoration = 'manual';
+
+    // Lazy images fade in (also on error, so a broken image never stays invisible)
     document.querySelectorAll('img[loading="lazy"]').forEach(function(img) {
-      if (img.complete) img.classList.add('loaded');
-      else img.addEventListener('load', function() { this.classList.add('loaded'); });
+      function done(){ img.classList.add('loaded'); }
+      if (img.complete) done();
+      else { img.addEventListener('load', done, {once:true}); img.addEventListener('error', done, {once:true}); }
     });
 
-    // Smooth scroll
-    var lenis = new Lenis({duration:1.2, easing: function(t){return Math.min(1, 1.001 - Math.pow(2, -10*t))}, smooth:true});
-    function raf(t){lenis.raf(t); requestAnimationFrame(raf)} requestAnimationFrame(raf);
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(function(t){lenis.raf(t*1000)});
-    gsap.ticker.lagSmoothing(0);
+    // Nav background on scroll
+    function onScroll(){ nav.classList.toggle('sc', window.scrollY > 80); }
+    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-    // Custom cursor
-    var c = document.getElementById('cur'), ct2 = document.getElementById('curt');
-    var mx=0, my=0, tx=0, ty=0;
-    document.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; c.style.left=mx+'px'; c.style.top=my+'px'; });
-    (function at(){ tx+=(mx-tx)*.12; ty+=(my-ty)*.12; ct2.style.left=tx+'px'; ct2.style.top=ty+'px'; requestAnimationFrame(at); })();
-    document.querySelectorAll('[data-h]').forEach(function(el){
-      el.addEventListener('mouseenter', function(){ c.classList.add('h'); ct2.classList.add('h'); });
-      el.addEventListener('mouseleave', function(){ c.classList.remove('h'); ct2.classList.remove('h'); });
+    // Mobile nav
+    var nt = document.getElementById('nt');
+    function setMenu(open){
+      nav.classList.toggle('open', open);
+      nt.setAttribute('aria-expanded', open);
+      nt.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      html.style.overflow = open ? 'hidden' : '';
+      if (lenis) open ? lenis.stop() : lenis.start();
+      if (open && hasGsap && !reduce) gsap.fromTo('.nk a', {opacity:0, y:25}, {opacity:1, y:0, stagger:.06, duration:.4, ease:'power3.out', overwrite:true});
+    }
+    nt.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false); });
+    window.addEventListener('resize', function(){ if (window.innerWidth > 768 && nav.classList.contains('open')) setMenu(false); });
+
+    // In-page links: close menu, then scroll smoothly
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var id = a.getAttribute('href');
+        var t = id.length > 1 ? document.querySelector(id) : null;
+        if (!t) return;
+        e.preventDefault();
+        if (nav.classList.contains('open')) setMenu(false);
+        var top = id === '#hero' ? 0 : t.getBoundingClientRect().top + window.scrollY - 80;
+        if (lenis) lenis.scrollTo(top);
+        else window.scrollTo({top: top, behavior: reduce ? 'auto' : 'smooth'});
+      });
     });
 
-    // Preloader with meme animation
-    var preMeme = document.getElementById('pre-meme');
-    gsap.to(preMeme, {opacity:1, scale:1, duration:.6, ease:'back.out(1.4)', delay:.2});
-    gsap.timeline({
-      onComplete: function(){
-        gsap.to('#pre', {yPercent:-100, duration:.7, ease:'power3.inOut', onComplete: function(){
-          document.getElementById('pre').style.display='none';
-          heroAnim();
-        }});
+    // Contact form (Web3Forms) with meme popup
+    var form = document.getElementById('cf'), popup = document.getElementById('meme-popup'), popupTimer;
+    function hidePopup(){ popup.classList.remove('show'); clearTimeout(popupTimer); }
+    popup.addEventListener('click', hidePopup);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var b = document.getElementById('sb'), orig = 'Send Message';
+      function reset(){ b.textContent = orig; b.disabled = false; b.style.cssText = ''; }
+      function fail(){
+        b.textContent = 'Error — Try Again'; b.style.opacity = '1'; b.style.background = '#ff453a'; b.style.color = '#fff';
+        setTimeout(reset, 3000);
       }
-    }).to('#pf', {width:'100%', duration:2, ease:'power2.inOut'});
+      b.textContent = 'Sending...'; b.disabled = true; b.style.opacity = '.7';
+      fetch('https://api.web3forms.com/submit', {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if (!d.success) return fail();
+          b.textContent = 'Sent!'; b.style.opacity = '1'; b.style.background = '#30d158'; b.style.color = '#fff';
+          form.reset();
+          popup.classList.add('show');
+          popupTimer = setTimeout(hidePopup, 3000);
+          setTimeout(reset, 3000);
+        })
+        .catch(fail);
+    });
+
+    // If the animation libraries failed to load (or the visitor prefers less motion),
+    // show the page right away instead of leaving it stuck behind the preloader.
+    if (!hasGsap || reduce) {
+      html.classList.remove('js', 'loading');
+      pre.remove();
+      var fm = document.getElementById('footer-meme'); if (fm) fm.classList.add('visible');
+      return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Smooth scroll: Lenis driven by GSAP's ticker only (one update per frame)
+    if (typeof Lenis !== 'undefined') {
+      lenis = new Lenis({duration:1.1, easing:function(t){ return Math.min(1, 1.001 - Math.pow(2, -10*t)); }});
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+      gsap.ticker.lagSmoothing(0);
+      lenis.stop();
+    }
+
+    // Custom cursor (mouse/trackpad only)
+    if (finePointer) {
+      html.classList.add('has-cursor');
+      var c = document.getElementById('cur'), ring = document.getElementById('curt');
+      gsap.set([c, ring], {xPercent:-50, yPercent:-50});
+      var cx = gsap.quickTo(c, 'x', {duration:.12, ease:'power3'}), cy = gsap.quickTo(c, 'y', {duration:.12, ease:'power3'});
+      var rx = gsap.quickTo(ring, 'x', {duration:.5, ease:'power3'}), ry = gsap.quickTo(ring, 'y', {duration:.5, ease:'power3'});
+      var shown = false;
+      window.addEventListener('pointermove', function(e){
+        if (!shown) { shown = true; gsap.set([c, ring], {x:e.clientX, y:e.clientY}); gsap.to([c, ring], {opacity:1, duration:.3}); }
+        cx(e.clientX); cy(e.clientY); rx(e.clientX); ry(e.clientY);
+      }, {passive:true});
+      document.addEventListener('mouseleave', function(){ shown = false; gsap.to([c, ring], {opacity:0, duration:.3}); });
+      document.querySelectorAll('[data-h]').forEach(function(el){
+        el.addEventListener('mouseenter', function(){ gsap.to(c, {scale:3.5, duration:.25}); gsap.to(ring, {scale:1.5, duration:.3}); ring.classList.add('h'); });
+        el.addEventListener('mouseleave', function(){ gsap.to(c, {scale:1, duration:.25}); gsap.to(ring, {scale:1, duration:.3}); ring.classList.remove('h'); });
+      });
+    }
+
+    // Preloader: at least ~1.4s for the meme, closes once the page has loaded (max 4s)
+    var minDone = false, loaded = document.readyState === 'complete', closed = false;
+    gsap.to('#pre-meme', {opacity:1, scale:1, duration:.5, ease:'back.out(1.4)', delay:.1});
+    gsap.to('#pf', {width:'100%', duration:1.4, ease:'power2.inOut', onComplete:function(){ minDone = true; closePre(); }});
+    window.addEventListener('load', function(){ loaded = true; closePre(); ScrollTrigger.refresh(); });
+    setTimeout(function(){ loaded = true; closePre(); }, 4000);
+    function closePre(){
+      if (closed || !minDone || !loaded) return;
+      closed = true;
+      gsap.to(pre, {yPercent:-100, duration:.7, ease:'power3.inOut', onComplete:function(){
+        pre.remove(); html.classList.remove('loading');
+        if (lenis) lenis.start();
+        ScrollTrigger.refresh();
+      }});
+      heroAnim();
+    }
 
     function heroAnim(){
-      var tl = gsap.timeline({defaults:{ease:'power3.out'}});
-      tl.from('.hb', {opacity:0, y:20, duration:.7})
+      gsap.timeline({defaults:{ease:'power3.out'}, delay:.35})
+        .from('.hb', {opacity:0, y:20, duration:.7})
         .to('.ht .li', {y:0, duration:1, stagger:.12}, '-=.4')
         .from('.hd', {opacity:0, y:25, duration:.7}, '-=.5')
         .from('.hc', {opacity:0, y:20, duration:.5}, '-=.3')
-        .from('.hiw', {opacity:0, scale:.92, y:50, duration:1.1, ease:'power3.out'}, '-=.7');
+        .from('#hi', {opacity:0, scale:.92, y:50, duration:1.1}, '-=.7');
     }
 
-    // Parallax
-    gsap.to('.hiw', {y:80, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    // Parallax: moves the photo inside its frame, so it never fights the entrance animation
+    gsap.set('#hi img', {scale:1.12});
+    gsap.to('#hi img', {yPercent:6, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
     gsap.to('.hero-glow', {y:150, scale:1.15, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
 
-    // Meme bg section animation
     gsap.from('#meme-bg .meme-bg-content', {opacity:0, y:50, duration:.8, scrollTrigger:{trigger:'#meme-bg', start:'top 80%'}});
 
     // Section headers
     gsap.utils.toArray('.sh').forEach(function(h){
       var tl = gsap.timeline({scrollTrigger:{trigger:h, start:'top 80%'}});
-      var a=h.querySelector('.st'), b=h.querySelector('.stl'), c2=h.querySelector('.sd');
-      if(a) tl.from(a, {opacity:0, y:15, duration:.5});
-      if(b) tl.from(b, {opacity:0, y:35, duration:.7}, '-=.2');
-      if(c2) tl.from(c2, {opacity:0, y:25, duration:.5}, '-=.3');
+      var a = h.querySelector('.st'), b = h.querySelector('.stl'), d = h.querySelector('.sd');
+      if (a) tl.from(a, {opacity:0, y:15, duration:.5});
+      if (b) tl.from(b, {opacity:0, y:35, duration:.7}, '-=.2');
+      if (d) tl.from(d, {opacity:0, y:25, duration:.5}, '-=.3');
     });
 
-    // Gallery
-    gsap.utils.toArray('.gc').forEach(function(el,i){
-      gsap.from(el, {opacity:0, y:70, scale:.96, duration:.7, delay:i*.08, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}});
-    });
+    // Cards: reveal in batches as they enter, then hand transforms back to CSS
+    // so the hover lift effects keep working.
+    function reveal(sel, from){
+      gsap.set(sel, from);
+      ScrollTrigger.batch(sel, {start:'top 88%', once:true, onEnter:function(els){
+        gsap.to(els, {opacity:1, y:0, scale:1, duration:.8, stagger:.1, ease:'power3.out', overwrite:true, clearProps:'transform,opacity'});
+      }});
+    }
+    reveal('.gc', {opacity:0, y:70, scale:.96});
+    reveal('.fa-card', {opacity:0, y:60, scale:.97});
+    reveal('.ec', {opacity:0, y:50});
+    reveal('.sc2', {opacity:0, y:50});
 
-    // Artist cards
-    gsap.utils.toArray('.fa-card').forEach(function(el,i){
-      gsap.from(el, {opacity:0, y:60, scale:.97, duration:.8, delay:i*.12, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 85%'}});
-    });
-
-    // Experience & service cards
-    gsap.utils.toArray('.ec,.sc2').forEach(function(el,i){
-      gsap.from(el, {opacity:0, y:50, duration:.7, delay:i*.1, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 85%'}});
-    });
-
-    // Banner
     gsap.from('.fic', {opacity:0, scale:.95, y:40, duration:.9, ease:'power3.out', scrollTrigger:{trigger:'.fs', start:'top 80%'}});
 
-    // Contact
-    var ctl = gsap.timeline({scrollTrigger:{trigger:'#contact', start:'top 70%'}});
-    ctl.from('#contact .st', {opacity:0, y:15, duration:.5})
-       .from('.ct', {opacity:0, y:40, duration:.7}, '-=.2')
-       .from('.cd', {opacity:0, y:25, duration:.5}, '-=.3')
-       .from('.cf', {opacity:0, y:35, duration:.7}, '-=.2');
+    gsap.timeline({scrollTrigger:{trigger:'#contact', start:'top 70%'}})
+      .from('#contact .st', {opacity:0, y:15, duration:.5})
+      .from('.ct', {opacity:0, y:40, duration:.7}, '-=.2')
+      .from('.cd', {opacity:0, y:25, duration:.5}, '-=.3')
+      .from('.cf', {opacity:0, y:35, duration:.7}, '-=.2');
 
-    // Text reveal
+    // Text reveal: one scrubbed tween instead of one ScrollTrigger per word
     var bt = document.getElementById('bt');
-    var ws = bt.textContent.trim().split(/\s+/);
-    bt.innerHTML = ws.map(function(w){return '<span class="wd">'+w+'</span>'}).join(' ');
-    bt.querySelectorAll('.wd').forEach(function(w,i,a){
-      gsap.to(w, {color:'#f5f5f7', ease:'none', scrollTrigger:{
-        trigger:bt,
-        start:function(){return 'top+='+((i/a.length)*300)+' 70%'},
-        end:function(){return 'top+='+((i+1)/a.length*300)+' 70%'},
-        scrub:true
-      }});
-    });
+    bt.innerHTML = bt.textContent.trim().split(/\s+/).map(function(w){ return '<span class="wd">' + w + '</span>'; }).join(' ');
+    gsap.to(bt.querySelectorAll('.wd'), {color:'#f5f5f7', ease:'none', stagger:.1,
+      scrollTrigger:{trigger:bt, start:'top 75%', end:'bottom 45%', scrub:.6}});
 
-    // Footer meme — reveal on scroll to very end
-    ScrollTrigger.create({
-      trigger:'#footer-meme',
-      start:'top 90%',
-      onEnter: function(){ document.getElementById('footer-meme').classList.add('visible'); }
-    });
-
-    // Nav scroll
-    ScrollTrigger.create({start:80, onUpdate: function(s){ document.getElementById('nav').classList.toggle('sc', s.scroll()>80); }});
-
-    // Smooth scroll links
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener('click', function(e){
-        e.preventDefault();
-        var t = document.querySelector(a.getAttribute('href'));
-        if(t) lenis.scrollTo(t, {offset:-80});
-      });
-    });
-
-    // Web3Forms with meme popup
-    document.getElementById('cf').addEventListener('submit', function(e){
-      e.preventDefault();
-      var b = document.getElementById('sb');
-      var orig = b.textContent;
-      b.textContent = 'Sending...'; b.disabled = true; b.style.opacity = '.7';
-      var fd = new FormData(this);
-      fetch('https://api.web3forms.com/submit', {method:'POST', body:fd})
-        .then(function(r){return r.json()})
-        .then(function(d){
-          if(d.success){
-            b.textContent='Sent!'; b.style.opacity='1'; b.style.background='#30d158'; b.style.color='#fff';
-            document.getElementById('ni2').value=''; document.getElementById('ei').value=''; document.getElementById('mi2').value='';
-            // Show meme popup
-            var popup = document.getElementById('meme-popup');
-            popup.classList.add('show');
-            setTimeout(function(){ popup.classList.remove('show'); b.textContent=orig; b.disabled=false; b.style.background=''; b.style.color=''; }, 3000);
-          } else {
-            b.textContent='Error \u2014 Try Again'; b.style.opacity='1'; b.style.background='#ff453a'; b.style.color='#fff';
-            setTimeout(function(){ b.textContent=orig; b.disabled=false; b.style.background=''; b.style.color=''; }, 3000);
-          }
-        })
-        .catch(function(){
-          b.textContent='Error \u2014 Try Again'; b.style.opacity='1';
-          setTimeout(function(){ b.textContent=orig; b.disabled=false; }, 3000);
-        });
-    });
-
-    // Mobile nav
-    var nt = document.getElementById('nt'), nk = document.querySelector('.nk');
-    var mobileOpen = false;
-    nt.addEventListener('click', function(){
-      mobileOpen = !mobileOpen;
-      if(mobileOpen){
-        nk.style.cssText = 'display:flex;position:fixed;inset:0;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:36px;z-index:150;font-size:22px;';
-        gsap.from(nk.children, {opacity:0, y:25, stagger:.08, duration:.4});
-      } else { nk.style = ''; }
-    });
+    ScrollTrigger.create({trigger:'#footer-meme', start:'top 95%', once:true,
+      onEnter:function(){ document.getElementById('footer-meme').classList.add('visible'); }});
   });
   </script>
 </body>
